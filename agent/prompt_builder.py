@@ -12,5 +12,6 @@ UI_DESCRIPTION = """
 -   After `CHOOSE_REPLY` or `FREE_REPLY`: answer with two surfaces — first the `feedback` template on the user's reply, then the next `roleplay_turn` in the same scene with surface id `roleplay`.
 -   After `CHECK_ANSWERS`: answer with one `feedback` surface covering every answer. An answer written as `(no answer)` is wrong.
 -   In `feedback`, set `icon` to `check` when the user was right and `close` when not.
+-   IMPORTANT: Put all A2UI messages of a response in ONE A2UI block, and send `createSurface` only once per surface id. Do not repeat the UI after writing it.
 -   IMPORTANT: Always specify `path` in `updateDataModel`. The message is ignored when the path is missing.
 """

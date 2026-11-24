@@ -52,6 +52,8 @@ export class A2UIClient {
     // redelivered on every chunk. Track surfaces we've already forwarded so
     // processMessages doesn't throw "Surface already exists" mid-stream.
     const seenSurfaceIds = new Set<string>();
+    // Text arrives token by token; onText always gets the whole text so far.
+    let text = '';
     if (contentType?.includes('text/event-stream')) {
       const reader = response.body?.getReader();
       const decoder = new TextDecoder();
@@ -78,7 +80,8 @@ export class A2UIClient {
                     throw new Error(part.text);
                   }
                   if (part.kind === 'text' && part.text) {
-                    onText?.(part.text);
+                    text += part.text;
+                    onText?.(text);
                   }
                   if (part.kind === 'data' && part.data) {
                     const uiMessage = part.data as unknown as A2uiMessage;
@@ -88,6 +91,10 @@ export class A2UIClient {
                       if (seenSurfaceIds.has(createSurface.surfaceId)) continue;
                       seenSurfaceIds.add(createSurface.surfaceId);
                     }
+                    // The agent's retry deletes and recreates a surface; let that through.
+                    const deleteSurface = (uiMessage as {deleteSurface?: {surfaceId: string}})
+                      .deleteSurface;
+                    if (deleteSurface) seenSurfaceIds.delete(deleteSurface.surfaceId);
                     chunkMessages.push(uiMessage);
                   }
                 }

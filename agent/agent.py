@@ -304,6 +304,9 @@ class TrainerAgent:
                         f"--- TrainerAgent.stream: A2UI stream failed: {e}"
                         f" (Attempt {attempt}) ---"
                     )
+                    logger.warning(
+                        f"--- Failed response content: {''.join(full_content_list)[:4000]} ---"
+                    )
                     error_message = f"Validation failed: {e}."
                     stream_failed = True
             else:
