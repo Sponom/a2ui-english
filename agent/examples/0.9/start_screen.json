@@ -1,0 +1,17 @@
+[
+  {"version": "v0.9", "createSurface": {"surfaceId": "start", "catalogId": "https://a2ui.org/specification/v0_9/catalogs/basic/catalog.json"}},
+  {"version": "v0.9", "updateComponents": {"surfaceId": "start", "components": [
+    {"id": "root", "component": "Card", "child": "start-column"},
+    {"id": "start-column", "component": "Column", "children": ["start-title", "start-subtitle", "level-picker", "topic-field", "start-button"]},
+    {"id": "start-title", "component": "Text", "variant": "h2", "text": "Let's practice English"},
+    {"id": "start-subtitle", "component": "Text", "text": "Pick your level and a topic you care about."},
+    {"id": "level-picker", "component": "ChoicePicker", "label": "Your level", "variant": "mutuallyExclusive",
+      "options": [{"label": "A2", "value": "A2"}, {"label": "B1", "value": "B1"}, {"label": "B2", "value": "B2"}, {"label": "C1", "value": "C1"}],
+      "value": {"path": "/level"}},
+    {"id": "topic-field", "component": "TextField", "label": "Topic", "value": {"path": "/topic"}},
+    {"id": "start-button", "component": "Button", "variant": "primary", "child": "start-button-text",
+      "action": {"event": {"name": "start_session", "context": {"level": {"path": "/level"}, "topic": {"path": "/topic"}}}}},
+    {"id": "start-button-text", "component": "Text", "text": "Start"}
+  ]}},
+  {"version": "v0.9", "updateDataModel": {"surfaceId": "start", "path": "/", "value": {"level": ["B1"], "topic": ""}}}
+]

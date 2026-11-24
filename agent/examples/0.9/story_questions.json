@@ -1,0 +1,22 @@
+[
+  {"version": "v0.9", "createSurface": {"surfaceId": "story", "catalogId": "https://a2ui.org/specification/v0_9/catalogs/basic/catalog.json"}},
+  {"version": "v0.9", "updateComponents": {"surfaceId": "story", "components": [
+    {"id": "root", "component": "Card", "child": "story-column"},
+    {"id": "story-column", "component": "Column", "children": ["story-title", "story-text", "divider", "q1", "q2", "check-button"]},
+    {"id": "story-title", "component": "Text", "variant": "h3", "text": {"path": "/title"}},
+    {"id": "story-text", "component": "Text", "text": {"path": "/story"}},
+    {"id": "divider", "component": "Divider"},
+    {"id": "q1", "component": "ChoicePicker", "label": "[Question 1 about the story]", "variant": "mutuallyExclusive",
+      "options": [{"label": "[Option A]", "value": "a"}, {"label": "[Option B]", "value": "b"}, {"label": "[Option C]", "value": "c"}],
+      "value": {"path": "/answers/q1"}},
+    {"id": "q2", "component": "TextField", "label": "[Sentence from the story with a ___ gap]", "value": {"path": "/answers/q2"}},
+    {"id": "check-button", "component": "Button", "variant": "primary", "child": "check-button-text",
+      "action": {"event": {"name": "check_answers", "context": {"q1": {"path": "/answers/q1"}, "q2": {"path": "/answers/q2"}}}}},
+    {"id": "check-button-text", "component": "Text", "text": "Check answers"}
+  ]}},
+  {"version": "v0.9", "updateDataModel": {"surfaceId": "story", "path": "/", "value": {
+    "title": "[Story title]",
+    "story": "[A short story of 4-6 sentences at the user's level]",
+    "answers": {"q1": [], "q2": ""}
+  }}}
+]

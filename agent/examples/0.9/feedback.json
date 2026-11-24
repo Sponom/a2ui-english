@@ -1,0 +1,21 @@
+[
+  {"version": "v0.9", "createSurface": {"surfaceId": "feedback", "catalogId": "https://a2ui.org/specification/v0_9/catalogs/basic/catalog.json"}},
+  {"version": "v0.9", "updateComponents": {"surfaceId": "feedback", "components": [
+    {"id": "root", "component": "Card", "child": "feedback-column"},
+    {"id": "feedback-column", "component": "Column", "children": ["verdict-row", "correct-form", "explanation", "next-button"]},
+    {"id": "verdict-row", "component": "Row", "align": "center", "children": ["verdict-icon", "verdict"]},
+    {"id": "verdict-icon", "component": "Icon", "name": {"path": "/icon"}},
+    {"id": "verdict", "component": "Text", "variant": "h3", "text": {"path": "/verdict"}},
+    {"id": "correct-form", "component": "Text", "text": {"path": "/correctForm"}},
+    {"id": "explanation", "component": "Text", "variant": "caption", "text": {"path": "/explanation"}},
+    {"id": "next-button", "component": "Button", "variant": "primary", "child": "next-button-text",
+      "action": {"event": {"name": "next_exercise"}}},
+    {"id": "next-button-text", "component": "Text", "text": "Next"}
+  ]}},
+  {"version": "v0.9", "updateDataModel": {"surfaceId": "feedback", "path": "/", "value": {
+    "icon": "[check or close]",
+    "verdict": "[Correct! / Not quite]",
+    "correctForm": "[The correct sentence]",
+    "explanation": "[One or two sentences on the rule]"
+  }}}
+]

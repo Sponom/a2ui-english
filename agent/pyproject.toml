@@ -1,0 +1,27 @@
+[project]
+name = "a2ui-english-agent"
+version = "0.1.0"
+description = "English trainer agent that answers with A2UI screens, served over A2A."
+requires-python = ">=3.10"
+dependencies = [
+    "a2a-sdk[http-server]>=0.3.0,<0.4",
+    "click>=8.1.8",
+    "google-adk>=1.28.1",
+    "google-genai>=1.27.0",
+    "python-dotenv>=1.1.0",
+    "jsonschema>=4.0.0",
+    "a2ui-a2a>=0.4.0",
+    "a2ui-adk>=0.3.0",
+    "a2ui-agent-sdk>=0.12.1",
+    "uvicorn>=0.40.0",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["."]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]

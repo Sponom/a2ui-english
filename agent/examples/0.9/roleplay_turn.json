@@ -1,0 +1,25 @@
+[
+  {"version": "v0.9", "createSurface": {"surfaceId": "roleplay", "catalogId": "https://a2ui.org/specification/v0_9/catalogs/basic/catalog.json"}},
+  {"version": "v0.9", "updateComponents": {"surfaceId": "roleplay", "components": [
+    {"id": "root", "component": "Card", "child": "roleplay-column"},
+    {"id": "roleplay-column", "component": "Column", "children": ["scene", "partner-line", "divider", "replies-title", "reply-list", "free-text", "free-button"]},
+    {"id": "scene", "component": "Text", "variant": "caption", "text": {"path": "/scene"}},
+    {"id": "partner-line", "component": "Text", "variant": "h4", "text": {"path": "/partnerLine"}},
+    {"id": "divider", "component": "Divider"},
+    {"id": "replies-title", "component": "Text", "text": "Choose your reply:"},
+    {"id": "reply-list", "component": "List", "direction": "vertical", "children": {"componentId": "reply-button", "path": "/replies"}},
+    {"id": "reply-button", "component": "Button", "child": "reply-text",
+      "action": {"event": {"name": "choose_reply", "context": {"reply": {"path": "text"}}}}},
+    {"id": "reply-text", "component": "Text", "text": {"path": "text"}},
+    {"id": "free-text", "component": "TextField", "label": "Or write your own reply", "value": {"path": "/freeText"}},
+    {"id": "free-button", "component": "Button", "variant": "primary", "child": "free-button-text",
+      "action": {"event": {"name": "free_reply", "context": {"text": {"path": "/freeText"}}}}},
+    {"id": "free-button-text", "component": "Text", "text": "Send"}
+  ]}},
+  {"version": "v0.9", "updateDataModel": {"surfaceId": "roleplay", "path": "/", "value": {
+    "scene": "[Scene: where the user is and who they talk to]",
+    "partnerLine": "[What the partner says]",
+    "replies": [{"text": "[Natural reply]"}, {"text": "[Reply with a common mistake]"}, {"text": "[Reply that is correct but unnatural]"}],
+    "freeText": ""
+  }}}
+]
